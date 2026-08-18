@@ -40,6 +40,7 @@ function getSettings(): Settings {
 
 function applyTokenToEnv(s: Settings) {
   if (s.gitlabToken) process.env.GITLAB_TOKEN = s.gitlabToken;
+  if (s.brokerUrl) process.env.SEALD_BROKER = s.brokerUrl;
 }
 
 function saveSettings(s: Settings) {
@@ -134,6 +135,19 @@ app.get('/api/gitlab/repos', async (_, res) => {
   } catch (e: unknown) {
     res.status(500).json({ error: e instanceof Error ? e.message : String(e) });
   }
+});
+
+app.post('/api/repos/select', (req, res) => {
+  const { namespace, name } = req.body as { namespace?: string; name?: string };
+  if (!namespace || !name) {
+    return res.status(400).json({ error: 'namespace и name обязательны' });
+  }
+  if (!git.isCloned(namespace, name)) {
+    return res.status(400).json({ error: 'Репозиторий не клонирован' });
+  }
+  const localPath = git.repoLocalPath(namespace, name);
+  saveSettings({ ...getSettings(), workdir: localPath });
+  res.json({ localPath });
 });
 
 app.post('/api/gitlab/clone', async (req, res) => {

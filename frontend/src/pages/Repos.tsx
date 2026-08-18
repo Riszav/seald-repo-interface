@@ -4,7 +4,7 @@ import {
   GitBranch, RefreshCw, Download, FolderOpen, CheckCircle,
   XCircle, Loader2, AlertTriangle, Clock, HardDrive,
 } from 'lucide-react';
-import { getGitLabRepos, cloneRepo } from '../api/client';
+import { getGitLabRepos, cloneRepo, selectRepo } from '../api/client';
 import type { GitLabProject, CommandResult } from '../types';
 import TerminalOutput from '../components/TerminalOutput';
 
@@ -49,8 +49,13 @@ export default function Repos() {
     }
   };
 
-  const handleOpen = (_repo: GitLabProject) => {
-    navigate('/secrets');
+  const handleOpen = async (repo: GitLabProject) => {
+    try {
+      await selectRepo(repo.namespace.path, repo.path);
+      navigate('/secrets');
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
   };
 
   const formatDate = (iso: string) => {

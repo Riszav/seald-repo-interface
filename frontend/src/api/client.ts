@@ -77,3 +77,9 @@ export const cloneRepo = (httpUrl: string, sshUrl: string, namespace: string, na
     method: 'POST',
     body: JSON.stringify({ httpUrl, sshUrl, namespace, name }),
   });
+
+export const selectRepo = (namespace: string, name: string) =>
+  req<{ localPath: string }>('/repos/select', {
+    method: 'POST',
+    body: JSON.stringify({ namespace, name }),
+  });
