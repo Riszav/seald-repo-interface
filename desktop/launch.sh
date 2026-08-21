@@ -15,6 +15,10 @@ BACKEND_PORT=3001
 FRONTEND_PORT=5173
 FRONTEND_URL="http://localhost:${FRONTEND_PORT}"
 
+# размер окна приложения (ширина,высота в пикселях)
+WINDOW_WIDTH=1280
+WINDOW_HEIGHT=850
+
 mkdir -p "$STATE_DIR" "$PROFILE_DIR"
 
 port_is_open() {
@@ -44,6 +48,7 @@ if [ -n "$BROWSER_BIN" ]; then
     --app="$FRONTEND_URL" \
     --class=SealdInterface \
     --user-data-dir="$PROFILE_DIR" \
+    --window-size="${WINDOW_WIDTH},${WINDOW_HEIGHT}" \
     --no-first-run \
     --no-default-browser-check \
     > /dev/null 2>&1
