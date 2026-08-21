@@ -72,15 +72,10 @@ async function refreshRemoteToken(cwd: string, token: string): Promise<void> {
 export async function forcePull(cwd: string, token?: string): Promise<CommandResult> {
   if (token) await refreshRemoteToken(cwd, token);
 
-  const fetch = await exec(['fetch', 'origin'], cwd);
-  if (!fetch.success) return fetch;
+  const branch = await exec(['rev-parse', '--abbrev-ref', 'HEAD'], cwd);
+  const onMain = branch.success && branch.stdout === 'main';
 
-  const reset = await exec(['reset', '--hard', '@{u}'], cwd);
-  return {
-    ...reset,
-    stdout: [fetch.stdout, reset.stdout].filter(Boolean).join('\n'),
-    stderr: [fetch.stderr, reset.stderr].filter(Boolean).join('\n'),
-  };
+  return onMain ? exec(['pull'], cwd) : exec(['pull', 'origin', 'main'], cwd);
 }
 
 export async function commitAndPush(cwd: string, message: string, token?: string): Promise<CommandResult & { nothingToCommit?: boolean }> {

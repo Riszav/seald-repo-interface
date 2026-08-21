@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Seald Interface
+Comment=Веб-интерфейс для работы с секретами через sealdctl
+Exec=/home/riszav/Desktop/geeks/seald-repo-interface/desktop/launch.sh
+Icon=/home/riszav/Desktop/geeks/seald-repo-interface/desktop/icon.svg
+Terminal=false
+Categories=Development;Utility;
+StartupNotify=true
+StartupWMClass=SealdInterface
