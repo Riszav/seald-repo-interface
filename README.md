@@ -13,8 +13,16 @@
 ### Установка sealdctl
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/DawnBreather/gitseal/main/install.sh | sh
+# macOS arm64
+curl -fsSL -o /tmp/sealdctl.tar.gz https://github.com/DawnBreather/gitseal/releases/download/v0.1.5/sealdctl_0.1.5_darwin_arm64.tar.gz
+tar xzf /tmp/sealdctl.tar.gz -C /tmp
+mkdir -p ~/.local/bin && cp /tmp/sealdctl ~/.local/bin/
+
+# или из исходников (Go 1.26+)
+go install github.com/dawnbreather/gitseal/cmd/sealdctl@latest
 ```
+
+> Все релизы и платформы: https://github.com/DawnBreather/gitseal/releases
 
 ## Запуск
 

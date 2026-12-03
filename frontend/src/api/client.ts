@@ -86,3 +86,9 @@ export const selectRepo = (namespace: string, name: string) =>
     method: 'POST',
     body: JSON.stringify({ namespace, name }),
   });
+
+export const openInVSCode = (namespace: string, name: string) =>
+  req<{ success: boolean; localPath: string }>('/repos/open-vscode', {
+    method: 'POST',
+    body: JSON.stringify({ namespace, name }),
+  });

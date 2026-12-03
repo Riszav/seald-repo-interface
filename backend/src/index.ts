@@ -142,6 +142,26 @@ app.get('/api/gitlab/repos', async (_, res) => {
   }
 });
 
+app.post('/api/repos/open-vscode', async (req, res) => {
+  const { namespace, name } = req.body as { namespace?: string; name?: string };
+  if (!namespace || !name) {
+    return res.status(400).json({ error: 'namespace и name обязательны' });
+  }
+  if (!git.isCloned(namespace, name)) {
+    return res.status(400).json({ error: 'Репозиторий не клонирован' });
+  }
+  const localPath = git.repoLocalPath(namespace, name);
+  try {
+    const { execFile } = await import('child_process');
+    const { promisify } = await import('util');
+    const execFileAsync = promisify(execFile);
+    await execFileAsync('code', [localPath]);
+    res.json({ success: true, localPath });
+  } catch (e: unknown) {
+    res.status(500).json({ error: e instanceof Error ? e.message : String(e) });
+  }
+});
+
 app.post('/api/repos/select', (req, res) => {
   const { namespace, name } = req.body as { namespace?: string; name?: string };
   if (!namespace || !name) {

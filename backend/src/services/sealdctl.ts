@@ -1,7 +1,12 @@
 import { spawn, execFile } from 'child_process';
 import { writeFileSync, unlinkSync, readFileSync, existsSync } from 'fs';
 import { join } from 'path';
-import { tmpdir } from 'os';
+import { tmpdir, homedir } from 'os';
+
+const localBin = join(homedir(), '.local', 'bin');
+if (process.env.PATH && !process.env.PATH.includes(localBin)) {
+  process.env.PATH = `${localBin}:${process.env.PATH}`;
+}
 
 export interface CommandResult {
   stdout: string;
@@ -43,7 +48,7 @@ export async function run(args: string[], cwd: string): Promise<CommandResult> {
 
     proc.on('error', (err: NodeJS.ErrnoException) => {
       const msg = err.code === 'ENOENT'
-        ? 'sealdctl не найден. Установите: curl -fsSL https://raw.githubusercontent.com/DawnBreather/gitseal/main/install.sh | sh'
+        ? 'sealdctl не найден. Установите: https://github.com/DawnBreather/gitseal/releases'
         : err.message;
       resolve({ stdout: '', stderr: msg, code: 127, success: false });
     });

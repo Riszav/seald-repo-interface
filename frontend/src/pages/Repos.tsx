@@ -2,9 +2,9 @@ import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   GitBranch, RefreshCw, Download, FolderOpen, CheckCircle,
-  XCircle, Loader2, AlertTriangle, Clock, HardDrive,
+  XCircle, Loader2, AlertTriangle, Clock, HardDrive, Code2,
 } from 'lucide-react';
-import { getGitLabRepos, cloneRepo, selectRepo } from '../api/client';
+import { getGitLabRepos, cloneRepo, selectRepo, openInVSCode } from '../api/client';
 import type { GitLabProject, CommandResult } from '../types';
 import TerminalOutput from '../components/TerminalOutput';
 
@@ -180,6 +180,14 @@ export default function Repos() {
                             : <RefreshCw className="w-4 h-4" />
                           }
                           Pull
+                        </button>
+                        <button
+                          onClick={() => openInVSCode(repo.namespace.path, repo.path)}
+                          className="btn-ghost text-sm"
+                          title="Открыть в VS Code"
+                        >
+                          <Code2 className="w-4 h-4" />
+                          VS Code
                         </button>
                         <button
                           onClick={() => handleOpen(repo)}
